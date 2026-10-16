@@ -1,0 +1,10 @@
+#!/bin/sh
+# Runs the report generator after every commit, in the background,
+# so it never slows down or blocks your `git commit`.
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+AUTOMATION_DIR="$REPO_ROOT/report-automation"
+
+if [ -d "$AUTOMATION_DIR" ]; then
+  (cd "$AUTOMATION_DIR" && nohup node src/generateReport.js >> report.log 2>&1 &)
+fi
