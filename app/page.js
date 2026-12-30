@@ -1,11 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import config from '../src/config';
 
 export default function Home() {
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
   const [gitToken, setGitToken] = useState('');
-  const [repos, setRepos] = useState(''); // Textarea for multiple URLs
+  const [repos, setRepos] = useState(config.gitRepos); // Textarea for multiple URLs
   const [authorEmail, setAuthorEmail] = useState('');
   const [status, setStatus] = useState('');
   const [reportPreview, setReportPreview] = useState(null);
