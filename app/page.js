@@ -1,12 +1,17 @@
 'use client';
 
 import { useState } from 'react';
-import config from '../src/config';
+
+const defaultRepos = (process.env.NEXT_PUBLIC_GIT_REPOS || '')
+  .split(/[ ,\n\r\t]+/)
+  .map((repo) => repo.trim())
+  .filter(Boolean)
+  .join(', ');
 
 export default function Home() {
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
   const [gitToken, setGitToken] = useState('');
-  const [repos, setRepos] = useState(config.gitRepos); // Textarea for multiple URLs
+  const [repos, setRepos] = useState(defaultRepos); // Textarea for multiple URLs
   const [authorEmail, setAuthorEmail] = useState('');
   const [status, setStatus] = useState('');
   const [reportPreview, setReportPreview] = useState(null);
@@ -213,4 +218,3 @@ export default function Home() {
     </div>
   );
 }
-
